@@ -351,23 +351,31 @@ a:focus-visible {
   isolation: isolate;
 }
 
-.portrait {
+.portrait-clip {
   position: relative;
   z-index: 3;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center center;
+  overflow: hidden;
   border-radius: 50%;
   border: 4px solid #f5f2ea;
   background: #1a1a19;
-  filter: contrast(1.02) saturate(1.03);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: contrast(1.02) saturate(1.03);
+  transform: scale(1.08);
   transition: transform 220ms ease;
 }
 
 .portrait-frame:hover .portrait {
-  transform: translate(-2px, -2px) rotate(-1deg);
+  transform: scale(1.08) translate(-2px, -2px) rotate(-1deg);
 }
 
 /* Offset orange ring */
