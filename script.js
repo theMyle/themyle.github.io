@@ -40,6 +40,90 @@ if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
+// Fullscreen image preview
+const lightbox = document.querySelector('[data-lightbox]');
+const lightboxImg = lightbox ? lightbox.querySelector('[data-lightbox-img]') : null;
+const lightboxCaption = lightbox ? lightbox.querySelector('[data-lightbox-caption]') : null;
+const lightboxCloseBtn = lightbox ? lightbox.querySelector('.lightbox-close') : null;
+let lastFocusedEl = null;
+
+function openLightbox(img) {
+  if (!lightbox || !lightboxImg) return;
+
+  lastFocusedEl = document.activeElement;
+  const src = img.currentSrc || img.src;
+  lightboxImg.src = src;
+  lightboxImg.alt = img.alt || '';
+
+  if (lightboxCaption) {
+    const figure = img.closest('figure');
+    const caption = figure && figure.querySelector('figcaption');
+    lightboxCaption.textContent = caption ? caption.textContent.trim() : img.alt || '';
+  }
+
+  lightbox.hidden = false;
+  document.body.classList.add('lightbox-open');
+
+  if (lightboxCloseBtn) lightboxCloseBtn.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+
+  lightbox.hidden = true;
+  if (lightboxImg) lightboxImg.src = '';
+  document.body.classList.remove('lightbox-open');
+
+  if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+    lastFocusedEl.focus();
+  }
+}
+
+if (lightbox) {
+  lightbox.querySelectorAll('[data-lightbox-close]').forEach((btn) => {
+    btn.addEventListener('click', closeLightbox);
+  });
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && lightbox && !lightbox.hidden) {
+    closeLightbox();
+  }
+});
+
+// Carousel image prefetching
+const prefetchedImages = new WeakSet();
+
+function prefetchSlide(slide) {
+  if (!slide) return;
+  const img = slide.querySelector('img');
+  if (!img || prefetchedImages.has(img)) return;
+
+  prefetchedImages.add(img);
+  const preloader = new Image();
+  preloader.src = img.currentSrc || img.src;
+}
+
+function prefetchNeighbors(slides, index) {
+  const total = slides.length;
+  if (!total) return;
+  prefetchSlide(slides[(index + 1) % total]);
+  prefetchSlide(slides[(index - 1 + total) % total]);
+}
+
+function scheduleAfterLoad(callback) {
+  const run = () => {
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(callback, { timeout: 2000 });
+    } else {
+      setTimeout(callback, 800);
+    }
+  };
+
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run, { once: true });
+}
+
 // Screenshot carousels
 function initCarousel(carousel) {
   const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
@@ -80,10 +164,17 @@ function initCarousel(carousel) {
     const total = slides.length;
     current = (index + total) % total;
     render(current);
+    prefetchNeighbors(slides, current);
   }
 
   prevBtn.addEventListener('click', () => goTo(current - 1));
   nextBtn.addEventListener('click', () => goTo(current + 1));
+
+  // Click screenshot to open fullscreen preview
+  slides.forEach((slide) => {
+    const img = slide.querySelector('img');
+    if (img) img.addEventListener('click', () => openLightbox(img));
+  });
 
   // Keyboard support when carousel area is focused
   carousel.setAttribute('tabindex', '0');
@@ -128,6 +219,9 @@ function initCarousel(carousel) {
   }
 
   render(current);
+
+  // Warm the next/prev screenshots once the page is idle
+  scheduleAfterLoad(() => prefetchNeighbors(slides, current));
 }
 
 document.querySelectorAll('[data-carousel]').forEach(initCarousel);

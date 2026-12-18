@@ -63,7 +63,7 @@
               <div class="portrait-frame">
                 <span class="p5-backdrop" aria-hidden="true"></span>
                 <span class="p5-dots" aria-hidden="true"></span>
-                <img src="./images/profile.jpg" alt="Portrait of John Kyle Desamparo" class="portrait" />
+                <img src="./images/profile.jpg" alt="Portrait of John Kyle Desamparo" class="portrait" fetchpriority="high" decoding="async" width="1034" height="1034" />
               </div>
               <div class="portrait-meta">
                 <p class="portrait-name">John Kyle J. Desamparo</p>
@@ -116,31 +116,31 @@
                   <div class="carousel-viewport">
                     <div class="carousel-track">
                       <figure class="carousel-slide is-active">
-                        <img src="./images/visualds-landing-page.png" alt="Visual DS landing page" loading="lazy" />
+                        <img src="./images/visualds-landing-page.webp" alt="Visual DS landing page" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Landing page</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/visual-ds-menu.png" alt="Visual DS menu" loading="lazy" />
+                        <img src="./images/visual-ds-menu.webp" alt="Visual DS menu" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Learning menu</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/visual-ds-sample-lesson.png" alt="Visual DS lesson module" loading="lazy" />
+                        <img src="./images/visual-ds-sample-lesson.webp" alt="Visual DS lesson module" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Learning module</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/visual-ds-simulator.png" alt="Visual DS simulator" loading="lazy" />
+                        <img src="./images/visual-ds-simulator.webp" alt="Visual DS simulator" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Simulator Catalog</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/visual-ds-coding-challenge.png" alt="Visual DS coding challenge" loading="lazy" />
+                        <img src="./images/visual-ds-coding-challenge.webp" alt="Visual DS coding challenge" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Simulator x Coding challenge</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/visual-ds-quiz.png" alt="Visual DS quiz" loading="lazy" />
+                        <img src="./images/visual-ds-quiz.webp" alt="Visual DS quiz" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Quiz</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/visualds-certification.png" alt="Visual DS certification" loading="lazy" />
+                        <img src="./images/visualds-certification.webp" alt="Visual DS certification" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Certification</figcaption>
                       </figure>
                     </div>
@@ -192,15 +192,15 @@
                   <div class="carousel-viewport">
                     <div class="carousel-track">
                       <figure class="carousel-slide is-active">
-                        <img src="./images/innovation-labs-landing-page.png" alt="Innovation Labs landing page" loading="lazy" />
+                        <img src="./images/innovation-labs-landing-page.webp" alt="Innovation Labs landing page" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Landing page</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/innovation-labs-project-catalog.png" alt="Innovation Labs project catalog" loading="lazy" />
+                        <img src="./images/innovation-labs-project-catalog.webp" alt="Innovation Labs project catalog" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Project catalog</figcaption>
                       </figure>
                       <figure class="carousel-slide">
-                        <img src="./images/innovation-labs-member-catalog.png" alt="Innovation Labs member catalog" loading="lazy" />
+                        <img src="./images/innovation-labs-member-catalog.webp" alt="Innovation Labs member catalog" loading="lazy" decoding="async" width="1920" height="1080" />
                         <figcaption>Member catalog</figcaption>
                       </figure>
                     </div>
@@ -280,6 +280,19 @@
         <p class="muted">Built with HTML, CSS, and a little JS.</p>
       </div>
     </footer>
+
+
+    <!-- Fullscreen image preview -->
+    <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Image preview" hidden>
+      <button class="lightbox-backdrop" data-lightbox-close aria-label="Close preview"></button>
+      <figure class="lightbox-content">
+        <img data-lightbox-img src="" alt="" />
+        <figcaption data-lightbox-caption></figcaption>
+      </figure>
+      <button class="lightbox-close" data-lightbox-close aria-label="Close preview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
 
     <script src="./script.js"></script>
   </body>

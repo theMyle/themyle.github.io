@@ -363,12 +363,11 @@ a:focus-visible {
   background: #1a1a19;
   filter: contrast(1.02) saturate(1.03);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  transition: transform 220ms ease, filter 220ms ease;
+  transition: transform 220ms ease;
 }
 
 .portrait-frame:hover .portrait {
   transform: translate(-2px, -2px) rotate(-1deg);
-  filter: contrast(1.05) saturate(1.08);
 }
 
 /* Offset orange ring */
@@ -565,6 +564,7 @@ a:focus-visible {
   background: #141413;
   padding: 12px;
   border-radius: 16px;
+  cursor: zoom-in;
 }
 
 .carousel-slide figcaption {
@@ -751,6 +751,90 @@ a:focus-visible {
   color: var(--text);
 }
 
+/* Fullscreen image preview */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 8, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 0;
+  padding: 0;
+  cursor: zoom-out;
+}
+
+.lightbox-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(1200px, 100%);
+  max-height: calc(100vh - 4rem);
+  margin: 0;
+}
+
+.lightbox-content img {
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 8rem);
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: #0d0d0c;
+}
+
+.lightbox-content figcaption {
+  padding-inline: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #1a1a19;
+  color: var(--text);
+  transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.lightbox-close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #20201e;
+}
+
 /* Footer */
 .site-footer {
   padding: 1.75rem 0 2.5rem;
@@ -780,7 +864,7 @@ a:focus-visible {
 
   .portrait-card {
     max-width: 300px;
-    margin-left: 0;
+    margin-inline: auto;
   }
 
   .project-grid {
@@ -842,7 +926,19 @@ a:focus-visible {
 
   .hero-actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    justify-content: center;
+  }
+
+  .portrait-card {
+    max-width: 260px;
+  }
+
+  .portrait-frame {
+    width: min(240px, 100%);
   }
 
   .project {
@@ -851,6 +947,22 @@ a:focus-visible {
 
   .carousel-slide img {
     aspect-ratio: 4 / 3;
+  }
+
+  .lightbox {
+    padding: 1rem;
+  }
+
+  .lightbox-content img {
+    max-height: calc(100vh - 6rem);
+    padding: 6px;
+  }
+
+  .lightbox-close {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 42px;
+    height: 42px;
   }
 
   .footer-inner {
@@ -862,6 +974,14 @@ a:focus-visible {
 @media (max-width: 420px) {
   .container {
     width: min(100% - 2rem, var(--max));
+  }
+
+  .portrait-card {
+    max-width: 240px;
+  }
+
+  .portrait-frame {
+    width: 220px;
   }
 }
 
