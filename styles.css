@@ -704,6 +704,63 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/* Expertise */
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.expertise-card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #151514;
+}
+
+.expertise-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.expertise-copy {
+  margin: 0.8rem 0 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.details-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.detail-block {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #121211;
+}
+
+.detail-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 0.45rem;
+}
+
+.detail-value {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
 /* Contact */
 .contact-wrap {
   max-width: 720px;
@@ -869,6 +926,11 @@ body.lightbox-open {
 
   .project-grid {
     gap: 1.5rem;
+  }
+
+  .expertise-grid,
+  .details-row {
+    grid-template-columns: 1fr;
   }
 }
 
