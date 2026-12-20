@@ -308,7 +308,11 @@ a:focus-visible {
 
 /* Hero */
 .hero {
-  padding: 4.5rem 0 2rem;
+  min-height: calc(100vh - 73px);
+  min-height: calc(100svh - 73px);
+  display: flex;
+  align-items: center;
+  padding: 3.5rem 0;
 }
 
 .hero-layout {
@@ -339,16 +343,6 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-bottom: 1.75rem;
-}
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  font-size: 0.88rem;
-  color: var(--muted);
 }
 
 /* Portrait (circular + Persona 5-inspired accent) */
@@ -429,23 +423,6 @@ a:focus-visible {
   -webkit-mask-image: radial-gradient(circle at center, #000 55%, transparent 75%);
   opacity: 0.7;
   pointer-events: none;
-}
-
-.portrait-meta {
-  padding-top: 1rem;
-  text-align: center;
-}
-
-.portrait-name {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.portrait-role {
-  font-size: 0.85rem;
-  color: var(--soft);
-  margin-top: 0.2rem;
 }
 
 /* Projects */
@@ -981,7 +958,7 @@ body.lightbox-open {
   }
 
   .hero {
-    padding-top: 3rem;
+    padding: 2.5rem 0;
   }
 
   .menu-toggle {
