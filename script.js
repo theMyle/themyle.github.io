@@ -148,6 +148,8 @@ function initCarousel(carousel) {
   });
 
   const counter = carousel.querySelector('[data-carousel-counter]');
+  const status = carousel.querySelector('[data-carousel-status]');
+  const label = carousel.getAttribute('aria-label') || 'Screenshots';
 
   function render(index) {
     slides.forEach((slide, i) => {
@@ -161,6 +163,7 @@ function initCarousel(carousel) {
       dot.setAttribute('aria-current', active ? 'true' : 'false');
     });
     if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
+    if (status) status.textContent = `${label}: slide ${index + 1} of ${slides.length}`;
   }
 
   function goTo(index) {
@@ -235,6 +238,25 @@ function initCarousel(carousel) {
 }
 
 document.querySelectorAll('[data-carousel]').forEach(initCarousel);
+
+// Scroll reveal (subtle)
+const revealItems = Array.from(document.querySelectorAll('.reveal'));
+if (revealItems.length) {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealItems.forEach((el) => revealObserver.observe(el));
+  }
+}
 
 // Copy email button
 const copyBtn = document.querySelector('[data-copy-email]');

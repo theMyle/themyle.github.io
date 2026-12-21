@@ -30,6 +30,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./styles.css" />
+    <script>document.documentElement.classList.add('js');</script>
 
     <script type="application/ld+json">
       {
@@ -79,21 +80,21 @@
 
     <main id="top">
       <!-- Hero -->
-      <section class="hero">
+      <section class="hero" aria-label="Introduction">
         <div class="container hero-layout">
           <div class="hero-copy">
-            <p class="kicker">John Kyle J. Desamparo</p>
-            <h1>I build full-stack web apps, and sometimes the firmware under them.</h1>
-            <p class="hero-lead">
+            <p class="kicker reveal" style="--delay: 0ms">John Kyle J. Desamparo</p>
+            <h1 class="reveal" style="--delay: 70ms">I build full-stack web apps, and sometimes the <span class="accent">firmware</span> under them.</h1>
+            <p class="hero-lead reveal" style="--delay: 140ms">
               Computer Science graduate based in Sorsogon City. Most of my work is in TypeScript, Next.js, NestJS, and Go, with some C/C++ for microcontrollers.
             </p>
-            <div class="hero-actions">
+            <div class="hero-actions reveal" style="--delay: 210ms">
               <a class="btn btn-primary" href="#work">See my work</a>
               <a class="btn btn-ghost" href="#contact">Get in touch</a>
             </div>
           </div>
 
-          <div class="hero-portrait">
+          <div class="hero-portrait reveal" style="--delay: 180ms">
             <div class="portrait-card">
               <div class="portrait-frame">
                 <span class="p5-backdrop" aria-hidden="true"></span>
@@ -108,14 +109,14 @@
       </section>
 
       <!-- Work -->
-      <section id="work" class="section">
+      <section id="work" class="section" aria-labelledby="work-title">
         <div class="container">
-          <div class="section-head">
-            <h2>Projects</h2>
+          <div class="section-head reveal">
+            <h2 id="work-title">Projects</h2>
           </div>
 
           <!-- Visual DS -->
-          <article class="project">
+          <article class="project reveal">
             <div class="project-grid">
               <div class="project-info">
                 <p class="project-type">Capstone · Outstanding Capstone Project award</p>
@@ -143,8 +144,9 @@
               </div>
 
               <div class="project-media">
-                <div class="carousel" data-carousel>
+                <div class="carousel" data-carousel aria-label="Visual DS screenshots">
                   <div class="carousel-viewport">
+                    <p class="sr-only" aria-live="polite" data-carousel-status></p>
                     <div class="carousel-track">
                       <figure class="carousel-slide is-active">
                         <button type="button" class="carousel-zoom" aria-label="View fullscreen: Visual DS landing page">
@@ -212,7 +214,7 @@
           </article>
 
           <!-- SCIL -->
-          <article class="project">
+          <article class="project reveal">
             <div class="project-grid">
               <div class="project-info">
                 <p class="project-type">Internship · 6 months</p>
@@ -241,8 +243,9 @@
               </div>
 
               <div class="project-media">
-                <div class="carousel" data-carousel>
+                <div class="carousel" data-carousel aria-label="Sorsogon Community Innovation Labs screenshots">
                   <div class="carousel-viewport">
+                    <p class="sr-only" aria-live="polite" data-carousel-status></p>
                     <div class="carousel-track">
                       <figure class="carousel-slide is-active">
                         <button type="button" class="carousel-zoom" aria-label="View fullscreen: Innovation Labs landing page">
@@ -282,10 +285,10 @@
       </section>
 
       <!-- About -->
-      <section id="about" class="section section-border">
+      <section id="about" class="section section-border" aria-labelledby="about-title">
         <div class="container about-grid">
-          <div>
-            <h2>About</h2>
+          <div class="reveal">
+            <h2 id="about-title">About</h2>
             <p class="about-text">
               During my internship at SCIL, I was the only person running the backend and cloud setup, which meant figuring out hosting, CI/CD, and API structure from scratch. For my capstone, I wanted to build something students at CCDI Sorsogon could actually use to see how algorithms move step by step instead of memorizing diagrams.
             </p>
@@ -299,7 +302,7 @@
             </div>
           </div>
 
-          <div class="experience-list">
+          <div class="experience-list reveal">
             <p class="kicker">Timeline</p>
             <div class="exp-item">
               <p class="exp-role">Platform Engineer <span class="exp-place">· Omniquest, Inc.</span></p>
@@ -326,10 +329,10 @@
       </section>
 
       <!-- Contact -->
-      <section id="contact" class="section">
-        <div class="container contact-wrap">
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="container contact-wrap reveal">
           <p class="kicker">Contact</p>
-          <h2>Any interesting projects in mind?</h2>
+          <h2 id="contact-title">Any interesting projects in mind?</h2>
           <p class="contact-text">Got a project, an idea, or a role to talk through? Email is the fastest way to reach me.</p>
           <div class="contact-actions">
             <a class="email-link" href="mailto:johnkyledesamparo5@gmail.com">johnkyledesamparo5@gmail.com</a>
