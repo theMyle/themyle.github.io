@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://themyle.github.io/sitemap.xml
